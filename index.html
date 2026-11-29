@@ -59,6 +59,11 @@
 
   <body id="main-body" >
 
+    <!-- 背景音乐隐藏播放器 -->
+<audio id="bgm" loop>
+  <source src=https://www.aigei.com/item/ka_nong_gang_qi_103.html".com/music.mp3" type="audio/mpeg">
+</audio>
+
     <!-- 网页里的内容都在这里 -->
     <div class="卡片"id=main-card>
     
@@ -94,6 +99,16 @@
       star.remove();
     }, 1000);
   });
+
+  // 尝试自动播放音乐，被拦截就等用户第一次点击网页时播放
+var bgm = document.getElementById('bgm');
+bgm.volume = 0.2; // 音量，0.2就是20%音量，不吵人
+bgm.play().catch(function() {
+  document.addEventListener('click', function() {
+    bgm.play();
+  }, { once: true });
+});
+
 </script>
      </div>
 
@@ -126,7 +141,7 @@
   
       function typeText() {
         if (index < text.length) {
-          typewriterElement.innerText += text.charAt(index);
+          typewriterElement.innerHTML += text.charAt(index);
           index++;
           setTimeout(typeText, 300); // 每个字间隔300毫秒，想快一点就把300改成200
         }
@@ -137,19 +152,26 @@
 
 </body>
 
-     <p id="today-date" style="color: #333; font-weight: bold;">今天是 <span id="colored-date" style="color: #e74c3c;"></span></p >
+    
+
+     <p id="today-date" style="color: #333; font-weight: bold;">今天是 <span id="colored-date"></span></p >
 
      <script>
-     // 显示今天日期（带颜色版）
-var date = new Date();
-var year = date.getFullYear();
-var month = date.getMonth() + 1;
-var day = date.getDate();
-var weekDay = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][date.getDay()];
+                // 1. 显示今天日期（精细变色版）
+      var date = new Date();
+      var year = date.getFullYear();
+      var month = date.getMonth() + 1;
+      var day = date.getDate();
+      var weekDay = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][date.getDay()];
 
-// 把数字和星期塞进那个带颜色的壳子里
-document.getElementById('colored-date').innerText = year + "年" + month + "月" + day + "日 " + weekDay;
-             </script>
+            // 下面这行是核心，给文字加了颜色代码
+      var dateString = "<span style='color:#e74c3c;'>" + year + "</span>年" + 
+                       "<span style='color:#e74c3c;'>" + month + "</span>月" + 
+                       "<span style='color:#e74c3c;'>" + day + "</span>日 " + 
+                       "<span style='color:#e74c3c;'>" + weekDay + "</span>";
+                 
+      document.getElementById('colored-date').innerHTML = dateString;
+      </script>
   
            
       <!-- 这是一个时钟容器 -->
