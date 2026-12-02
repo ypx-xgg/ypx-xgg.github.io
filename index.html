@@ -61,7 +61,8 @@
 
     <!-- 背景音乐隐藏播放器 -->
 <audio id="bgm" loop>
-  <source src=http://m801.music.126.net/20261130144449/77255091e70694ea3598124a2317f6a4/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/82525011406/9356/75ba/0791/fc074f4bcab90d63091cda533f98492b.mp3?vuutv=sDIG6wtw5KdbbSeXSoDPND8nbZQqCrKhnuTiupxrJf0FYVzhxqvaGIjUqFvh97akJzGVEmbfkeVVd+YzXsFB9JIoXr+ddh7ClUdm/Z+nhylx1MATQa0/VU4vW8neqJmARmCNL9CSsEUF/LKBINa29U5nzkIudqTkoLC5fdJuZwht84mRojBqCQ/mb9kHnyTWvmjW7HFVyuzzSRUM72otu0TuuPbO0jKtN80yY4ozmEl6Klsyc+YJ5MPX55bMx/5Lapzi4c+ptiLdxrMCKUoIOd0yNlkRmRjbmJZhvWw+jrJslqEkM8dKNEH7knntumHuMeW5lkcErRKhW2JmqQEP85sfxyNPWXZYdXPxbGno28caLDv3VfcjjfAV++L4g1Mq&cdntag=bWFyaz1vc193ZWIscXVhbGl0eV9leGhpZ2g type="audio/mpeg">
+  <source src=https://aqqmusic.tc.qq.com/C400000ccRLo3KeIdd.m4a?guid=976822829&vkey=6F8A3EE70FB07C78ED09422D357F0C1B54B9DDF1DBD1D371E90096122ECA1C0D1CCD92A885C6304F0EA128C51606DC6E702F22E1077D8D72__v21e2a16c1&uin=&fromtag=120032&src=C400002P20Pk2hqaGg.m4a
+ type="audio/mpeg">
 </audio>
 
     <!-- 网页里的内容都在这里 -->
@@ -135,7 +136,7 @@ bgm.play().catch(function() {
 <script>
  
    //  打字机效果
-      var text = "你好!我是 *想哥哥* "; 
+      var text = "你好!我是*想哥哥* "; 
       var index = 0;
       var typewriterElement = document.getElementById('typewriter');
   
@@ -143,7 +144,7 @@ bgm.play().catch(function() {
         if (index < text.length) {
           typewriterElement.innerHTML += text.charAt(index);
           index++;
-          setTimeout(typeText, 300); // 每个字间隔300毫秒，想快一点就把300改成200
+          setTimeout(typeText, 500); // 每个字间隔500毫秒，想快一点就把500改成300
         }
       }
       typeText();
@@ -205,7 +206,7 @@ bgm.play().catch(function() {
 <div style="margin-top: 15px; font-size: 14px; color: #666;">
   你是第 <span id="busuanzi_value_site_pv" style="color: #2980b9; font-weight: bold;">0</span> 位访客
 </div>
-<script async src="//busuanzi.ibruce.info/busuanzi/2.0/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.0/busuanzi.pure.mini.js"></script>
 
 </html>
 
